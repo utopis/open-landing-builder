@@ -15,11 +15,13 @@ web/dist/
 .vite/
 
 # Local data & generated binaries
+*.db
+*.sqlite*
 data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
-data/*.duckdb
+data/*.duckdb*
 data/media/
 data/recordings/
 data/snapshots/

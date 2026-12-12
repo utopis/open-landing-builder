@@ -396,7 +396,7 @@ export function PagesView({ onEditPage }: Props) {
                           <Pencil className="w-3 h-3" /> Edit
                         </button>
                         <a
-                          href={p.status === 'published' ? `/p/${p.slug}` : `/p/${p.slug}?variant=control&preview=1`}
+                          href={p.status === 'published' ? `/p/${p.slug}` : `/p/${p.slug}?variant=control`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/50 transition"

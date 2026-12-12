@@ -106,32 +106,39 @@ export function App() {
     <>
       <div>
         {/* AI Commerce Brand Header */}
-        <div className="px-4 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-zinc-950 font-black text-xs shadow-sm shrink-0">
-              AI
-            </div>
-            <div className="min-w-0">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-500">
-                AI Commerce
+        <div className="px-4 py-4 border-b border-zinc-200 dark:border-white/[0.06]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-500/25 ring-1 ring-white/15 flex items-center justify-center text-white font-black text-xs shrink-0">
+                AI
               </div>
-              <div className="text-sm font-bold tracking-tight truncate">
-                Open Landing Builder
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-600 dark:text-violet-400">
+                  AI COMMERCE
+                </div>
+                <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight truncate">
+                  Open Landing Builder
+                </div>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="lg:hidden p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
-            aria-label="Close navigation menu"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="mt-2.5">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-[0.1em] bg-violet-500/15 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/25">
+              $0/MO OPEN SOURCE
+            </span>
+          </div>
         </div>
 
         {/* Nav Links */}
-        <nav className="p-2.5 space-y-0.5" aria-label="Primary navigation">
+        <nav className="p-2.5 space-y-1" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -140,10 +147,10 @@ export function App() {
                 type="button"
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                   active
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 font-semibold'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-zinc-900 dark:hover:text-zinc-100'
+                    ? 'bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm font-semibold'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -155,7 +162,7 @@ export function App() {
       </div>
 
       {/* Footer: Mode Status + AI Commerce Community Link */}
-      <div className="p-3 border-t border-zinc-200 dark:border-zinc-800/80 space-y-2.5">
+      <div className="p-3 border-t border-zinc-200 dark:border-white/[0.06] space-y-2.5">
         {health?.demo_data && (
           <button
             type="button"
@@ -174,19 +181,19 @@ export function App() {
           href="https://ai-commerce-community.up.railway.app"
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-[#18181c] hover:text-amber-600 dark:hover:text-amber-400 transition"
+          className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.08] hover:text-violet-600 dark:hover:text-violet-300 transition"
         >
           <span>AI Commerce Community</span>
-          <ExternalLink className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+          <ExternalLink className="w-3.5 h-3.5 text-violet-500 shrink-0" />
         </a>
       </div>
     </>
   );
 
   return (
-    <div className="min-h-screen flex bg-zinc-50 text-zinc-900 dark:bg-[#0a0a0b] dark:text-zinc-100">
+    <div className="min-h-screen flex bg-zinc-50 text-zinc-900 dark:bg-transparent dark:text-zinc-100">
       {/* Desktop Obsidian Sidebar */}
-      <aside className="hidden lg:flex w-60 shrink-0 border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col justify-between sticky top-0 h-screen">
+      <aside className="hidden lg:flex w-60 shrink-0 border-r border-zinc-200 dark:border-white/[0.06] bg-white dark:bg-[#090b12]/90 dark:backdrop-blur-xl flex-col justify-between sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 
@@ -194,10 +201,10 @@ export function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] h-full border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] flex flex-col justify-between shadow-2xl">
+          <aside className="relative z-10 w-64 max-w-[82vw] h-full border-r border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-[#090b12] flex flex-col justify-between shadow-2xl">
             {sidebarContent}
           </aside>
         </div>
@@ -205,7 +212,7 @@ export function App() {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="h-14 border-b border-zinc-200 dark:border-zinc-800/80 bg-white/85 dark:bg-[#0a0a0b]/85 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
+        <header className="h-14 border-b border-zinc-200 dark:border-white/[0.06] bg-white/85 dark:bg-[#06070c]/80 backdrop-blur-xl px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0 text-xs">
             <button
               type="button"
