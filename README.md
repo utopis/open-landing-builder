@@ -1,6 +1,6 @@
-# Open Landing Builder — Free Self-Hosted Replo + Intelligems + Hotjar Alternative
+# Open Landing Builder — Free Self-Hosted Landing Page Builder, Split Tests & Heatmaps
 
-Stop paying **$200–$900/mo** for Replo, Shogun, Intelligems page tests, and Hotjar just to launch advertorials, run split tests, and watch session replays.
+Stop paying **$200–$900/mo** for page-builder, split-test, and session-replay tools just to launch advertorials, run split tests, and watch session replays.
 
 **Open Landing Builder** is a free, open-source, obsidian dark-mode (with light-mode toggle) landing page & advertorial builder, Bayesian split-testing engine, `rrweb` session replayer, and click heatmap suite built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host on Docker/Railway) for **$0/mo** on a separate subdomain — without ever touching your Shopify theme.
 

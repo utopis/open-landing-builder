@@ -238,7 +238,7 @@ export function App() {
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="hidden md:inline text-[11px] text-zinc-500 font-mono">
-              Replo · Intelligems · Hotjar ($0/mo)
+              Page builder · Split tests · Heatmaps ($0/mo)
             </span>
             <button
               type="button"

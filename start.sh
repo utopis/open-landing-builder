@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-echo "🚀 Starting Open Landing Builder (Self-Hosted Replo + Intelligems + Hotjar Alternative)..."
+echo "🚀 Starting Open Landing Builder (Self-Hosted Landing Page Builder, Split Tests & Heatmaps)..."
 
 if [ ! -f .env ] && [ -f .env.example ]; then
   echo "⚙️  First-time setup detected — copying .env.example to .env..."
