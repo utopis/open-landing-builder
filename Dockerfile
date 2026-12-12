@@ -14,7 +14,7 @@ WORKDIR /app
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-COPY pyproject.toml README.md .python-version ./
+COPY pyproject.toml README.md LICENSE .python-version ./
 COPY app ./app
 RUN uv sync --no-dev
 

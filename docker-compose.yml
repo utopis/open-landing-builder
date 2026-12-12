@@ -13,7 +13,7 @@ services:
     healthcheck:
       test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8107\")}/api/health', timeout=3)"]
       interval: 15s
-      timeout: 5
+      timeout: 5s
       start_period: 15s
       retries: 3
     restart: unless-stopped

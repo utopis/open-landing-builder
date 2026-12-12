@@ -321,7 +321,7 @@ export function EditorView({ initialPageId, onNavigate }: Props) {
             {page.status === 'published' ? 'Published' : 'Publish Page'}
           </button>
           <a
-            href={`/p/${page.slug}?variant=${encodeURIComponent(activeVariant)}`}
+            href={`/p/${page.slug}?variant=${encodeURIComponent(activeVariant)}${page.status === 'published' ? '' : '&preview=1'}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/60"

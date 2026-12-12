@@ -476,3 +476,25 @@ def test_renderer_resists_xss_and_malformed_blocks(client: TestClient):
         assert 'data-quiz-option="It&#x27;s Safe"' in r.text
     finally:
         client.delete(f"/api/pages/{page['id']}")
+
+
+def test_unpublished_draft_not_served_with_variant_only(client: TestClient):
+    created = client.post(
+        "/api/pages",
+        json={
+            "slug": "pytest-private-draft",
+            "title": "Private Draft",
+            "template_type": "listicle",
+            "shopify_url": "https://aurelia-shine.myshopify.com/products/test",
+        },
+    )
+    assert created.status_code == 201
+    page = created.json()
+    assert page["status"] == "draft"
+    try:
+        assert client.get("/p/pytest-private-draft").status_code == 404
+        assert client.get("/p/pytest-private-draft?variant=control").status_code == 404
+        assert client.get("/p/pytest-private-draft?preview=1").status_code == 200
+        assert client.get("/p/pytest-private-draft?heatmap_preview=1").status_code == 200
+    finally:
+        client.delete(f"/api/pages/{page['id']}")

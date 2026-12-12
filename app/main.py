@@ -899,11 +899,13 @@ async def public_landing_page(
     request: Request,
     variant: str | None = Query(default=None),
     heatmap_preview: bool = Query(default=False),
+    preview: bool = Query(default=False),
 ) -> HTMLResponse:
     page = db.get_page_by_slug(slug.strip().lower())
     if not page:
         raise HTTPException(status_code=404, detail="Landing page not found")
-    if page["status"] != "published" and not heatmap_preview and not variant:
+    is_preview = heatmap_preview or preview
+    if page["status"] != "published" and not is_preview:
         raise HTTPException(status_code=404, detail="Landing page is currently unpublished")
 
     exp = db.get_active_experiment_for_page(page["id"])
@@ -935,12 +937,12 @@ async def public_landing_page(
         variant_id=assigned_variant,
         experiment_id=experiment_id,
         assignment_source=assignment_source,
-        preview_mode=heatmap_preview,
+        preview_mode=is_preview,
     )
     resp = HTMLResponse(content=html_doc)
     resp.headers["X-FLB-Variant"] = assigned_variant
     resp.headers["X-FLB-Assignment-Source"] = assignment_source
-    if not heatmap_preview:
+    if not is_preview:
         resp.set_cookie(visitor_cookie_name, visitor_id, max_age=60 * 60 * 24 * 90, samesite="lax")
         if not variant:
             resp.set_cookie(variant_cookie_name, assigned_variant, max_age=60 * 60 * 24 * 30, samesite="lax")
