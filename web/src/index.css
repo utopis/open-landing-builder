@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+/* Ensure rrweb-player fits cleanly in obsidian and light cards */
+.rr-player {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(63, 63, 70, 0.7) !important;
+  background: #111114 !important;
+  max-width: 100% !important;
+}
+
+.rr-controller {
+  background: #111114 !important;
+  color: #f4f4f5 !important;
+}
+
+/* Keep Puck editor contained inside the editor viewport */
+.flb-puck-wrapper {
+  height: calc(100vh - 150px);
+  min-height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(63, 63, 70, 0.5);
+}
+
+@media (min-width: 768px) {
+  .flb-puck-wrapper {
+    height: calc(100vh - 136px);
+    min-height: 620px;
+  }
+}

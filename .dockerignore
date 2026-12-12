@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/node_modules/
+web/dist/
+data/*.db
+data/*.db-*
+data/recordings/
+data/snapshots/
+data/flags.goff.yaml
+.env
+*.log
+*.pid
+.git/
